@@ -1,55 +1,171 @@
-<div align="center">
-  <img src="https://placehold.co/1200x350/087E8B/FFFFFF?text=Aarogya+MediLab+%26+Drug+Store"
-       alt="Aarogya MediLab & Drug Store Banner"
-       width="100%" />
-</div>
-
-<h1 align="center">🏥 Aarogya MediLab & Drug Store</h1>
-
-<p align="center">
-  Your Trusted Healthcare & Medical Partner
-</p>
 # 🏥 Aarogya MediLab & Drug Store
 
-Aarogya MediLab & Drug Store is a web-based application designed to provide information and services related to a medical laboratory and drug store. The project aims to make healthcare-related information more accessible through a simple, user-friendly interface.
+<div align="center">
 
-🌐 **Live Demo:** https://medi-lab-drug-store-information-sys.vercel.app/
+![Aarogya MediLab Banner](https://placehold.co/1200x350/087E8B/FFFFFF?text=Aarogya+MediLab+%26+Drug+Store)
 
-## 📌 About the Project
+### Your Trusted Healthcare & Medical Partner
 
-The Aarogya MediLab & Drug Store Information System is developed to provide a digital platform for a medical laboratory and pharmacy. It helps users access relevant information about medical services, medicines, and store-related facilities.
+A web-based MediLab and Drug Store Information Management System designed to simplify healthcare service information and support digital management of medical laboratory and pharmacy operations.
 
-The main goal of this project is to improve accessibility, simplify information management, and provide a convenient online experience.
+[🌐 Live Demo](https://medi-lab-drug-store-information-sys.vercel.app/) · [📖 Documentation](#-project-overview) · [⚙️ Installation](#-installation-and-setup)
 
-## ✨ Features
+</div>
+
+---
+
+## 📌 Project Overview
+
+Aarogya MediLab & Drug Store Information System (MLDIS) is a web-based healthcare management application developed to provide a digital platform for medical laboratory and pharmacy services.
+
+The project combines a modern frontend with a Java-based backend architecture to support communication between users, application services, and a centralized database.
+
+The primary objective is to improve accessibility, simplify information management, and provide an efficient digital experience for healthcare-related operations.
+
+## ✨ Key Features
 
 - User-friendly and responsive interface
-- Medical laboratory information
+- Medical laboratory information management
 - Drug store and medicine-related information
-- Easy navigation between sections
-- Online access to healthcare-related information
-- Responsive design for different screen sizes
+- Organized navigation between application sections
+- Java Spring Boot backend architecture
+- REST API-based frontend and backend communication
+- MySQL database integration
+- Structured backend using layered architecture
 
-*Note: Update this feature list to match the functionality actually implemented in your application.*
+**Note:** Add individual features such as authentication, inventory management, billing, and laboratory booking to this list only after confirming that they are implemented and working.
 
 ## 🛠️ Technologies Used
 
-Update this section according to your actual project dependencies.
+| Component | Technology |
+|---|---|
+| Frontend | Existing web application (Vite / TypeScript) |
+| Backend | Java 21 |
+| Backend Framework | Spring Boot |
+| Build Tool | Maven |
+| API Architecture | REST API |
+| Database | MySQL |
+| ORM | Spring Data JPA / Hibernate |
+| Validation | Jakarta Validation |
+| Version Control | Git & GitHub |
+| Frontend Deployment | Vercel |
+| Backend Deployment | To be configured |
 
-- **Frontend:** [HTML / CSS / JavaScript / React]
-- **Styling:** [Tailwind CSS / Bootstrap / CSS]
-- **Deployment:** Vercel
-- **Version Control:** Git & GitHub
+## 🏗️ System Architecture
 
-## 🚀 Live Application
+The application follows a client-server architecture.
 
-Visit the deployed application:
+1. The frontend provides the user interface.
+2. REST APIs handle communication between the frontend and backend.
+3. Java Spring Boot processes incoming requests.
+4. The service layer handles application business logic.
+5. The repository layer communicates with the MySQL database.
+6. The backend returns responses to the frontend.
 
-https://medi-lab-drug-store-information-sys.vercel.app/
+## 🔄 System Workflow Diagram
+
+The following diagram illustrates the proposed full-stack architecture and request-processing workflow.
+
+```mermaid
+flowchart TD
+    A([User]) --> B[Frontend Application]
+    B --> C[React / TypeScript / Vite]
+    C --> D[REST API Request]
+    D --> E[Java Spring Boot Backend]
+
+    E --> F[Controller Layer]
+    F --> G[Service Layer]
+    G --> H[Repository Layer]
+    H --> I[(MySQL Database)]
+
+    I --> H
+    H --> G
+    G --> F
+    F --> J[JSON Response]
+    J --> C
+    C --> K[Display Result to User]
+
+    style A fill:#087E8B,color:#fff
+    style E fill:#287A45,color:#fff
+    style I fill:#D18A24,color:#fff
+```
+
+### Backend Layer Architecture
+
+```mermaid
+flowchart TD
+    A[Client Request] --> B[Controller]
+    B --> C[Service]
+    C --> D[Repository]
+    D --> E[(MySQL Database)]
+
+    E --> D
+    D --> C
+    C --> B
+    B --> F[Client Response]
+
+    subgraph Java Spring Boot
+        B
+        C
+        D
+    end
+```
+
+## 📂 Project Structure
+
+The expected project structure is:
+
+```text
+Aarogya-MediLab-Drug-Store/
+│
+├── src/                         # Frontend source code
+│   ├── components/
+│   ├── pages/
+│   └── assets/
+│
+├── public/
+│
+├── medilab-backend/             # Java Spring Boot backend
+│   ├── src/
+│   │   └── main/
+│   │       ├── java/
+│   │       │   └── com/medilab/backend/
+│   │       │       ├── controller/
+│   │       │       ├── service/
+│   │       │       ├── repository/
+│   │       │       ├── entity/
+│   │       │       ├── dto/
+│   │       │       └── config/
+│   │       │
+│   │       └── resources/
+│   │           └── application.properties
+│   │
+│   ├── pom.xml
+│   └── mvnw
+│
+├── package.json
+├── server.ts
+├── vite.config.ts
+├── index.html
+└── README.md
+```
+
+*Note: The structure above is a reference. Adjust it to match your actual repository and Java package names.*
 
 ## 💻 Installation and Setup
 
-Follow these steps to run the project locally.
+Follow these steps to run the application locally.
+
+### Prerequisites
+
+Install the following software:
+
+- Java Development Kit (JDK 21)
+- IntelliJ IDEA or another Java IDE
+- Apache Maven (or the included Maven wrapper)
+- MySQL Server
+- Node.js and npm
+- Git
 
 ### 1. Clone the repository
 
@@ -60,68 +176,135 @@ git clone YOUR_GITHUB_REPOSITORY_URL
 ### 2. Navigate to the project directory
 
 ```bash
-cd YOUR_PROJECT_FOLDER
+cd Aarogya-MediLab-Drug-Store
 ```
 
-### 3. Install dependencies
+### 3. Setup the frontend
 
-For a Node.js project:
+Install frontend dependencies:
 
 ```bash
 npm install
 ```
 
-### 4. Start the development server
+Start the frontend development server:
 
 ```bash
 npm run dev
 ```
 
-### 5. Open in browser
+Open the local URL displayed in the terminal.
 
-Visit the local URL displayed in your terminal.
+### 4. Setup the MySQL database
 
-## 📂 Project Structure
+Start MySQL and create the project database:
 
-The project structure depends on the framework used. A typical structure may look like this:
-
-```text
-Aarogya-MediLab-Drug-Store/
-│
-├── public/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── assets/
-│   └── App.jsx
-│
-├── package.json
-├── README.md
-└── ...
+```sql
+CREATE DATABASE medilab_db;
 ```
 
-## 🎯 Project Objective
+Configure your database credentials in the backend environment or `application.properties`.
+
+Example configuration:
+
+```properties
+server.port=8080
+
+spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/medilab_db}
+spring.datasource.username=${DB_USERNAME:root}
+spring.datasource.password=${DB_PASSWORD}
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+```
+
+Use your own MySQL password. Do not commit actual database credentials to GitHub.
+
+### 5. Run the Java backend
+
+Navigate to the backend directory:
+
+```bash
+cd medilab-backend
+```
+
+Run using Maven:
+
+```bash
+mvn spring-boot:run
+```
+
+Alternatively, on Windows:
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+The backend will run at:
+
+```text
+http://localhost:8080
+```
+
+### 6. Frontend and Backend Integration
+
+The frontend communicates with the Java backend through REST API endpoints.
+
+Example API base URL:
+
+```text
+http://localhost:8080/api
+```
+
+Make sure that CORS is configured correctly and that the frontend uses the actual backend API URL.
+
+## 🔌 Backend API Modules
+
+The following modules represent the intended backend scope. Update this section with the endpoints and modules actually completed in your implementation.
+
+| Module | Description |
+|---|---|
+| Authentication | User login and access management |
+| Medicine Management | Medicine information and stock |
+| Patient Management | Patient information |
+| Laboratory Management | Laboratory services and test records |
+| Prescription Management | Prescription information |
+| Billing Management | Sales and billing records |
+
+## 🎯 Project Objectives
 
 - Digitize medical laboratory and drug store information.
-- Make healthcare-related information easily accessible.
-- Provide a convenient and user-friendly online platform.
-- Improve the overall digital experience for visitors.
+- Make healthcare-related information more accessible.
+- Provide an organized and user-friendly platform.
+- Develop a Java-based backend for application operations.
+- Integrate a relational database for persistent data storage.
+- Establish reliable communication between frontend and backend.
 
-## 🔮 Future Improvements
+## 🔮 Future Enhancements
 
+- Secure role-based authentication
 - Online medicine ordering
-- User authentication and registration
-- Medicine inventory management
+- Advanced medicine inventory management
 - Online appointment booking
-- Laboratory test booking
-- Admin dashboard
+- Laboratory test booking and reporting
+- Admin dashboard and analytics
 - Online payment integration
+- PDF report and invoice generation
+- Cloud deployment and backup
+
+## 🚀 Live Application
+
+Visit the deployed frontend application:
+
+https://medi-lab-drug-store-information-sys.vercel.app/
+
+*The live frontend URL does not necessarily mean that the separate Java backend is deployed or connected to the production application.*
 
 ## 🤝 Contributing
 
-Contributions are welcome!
+Contributions and suggestions are welcome.
 
-1. Fork this repository.
+1. Fork the repository.
 2. Create a new branch.
 3. Make your changes.
 4. Commit your changes.
@@ -129,8 +312,16 @@ Contributions are welcome!
 
 ## 📄 License
 
-This project is intended for educational and development purposes. Add an appropriate open-source license if you plan to distribute it.
+This project is developed for educational and academic purposes.
+
+Add an appropriate open-source license if you intend to distribute the project under an open-source license.
 
 ---
 
-**Developed with ❤️ for Aarogya MediLab & Drug Store.**
+<div align="center">
+
+### ❤️ Aarogya MediLab & Drug Store
+
+**Developed with dedication to digital healthcare management.**
+
+</div>
